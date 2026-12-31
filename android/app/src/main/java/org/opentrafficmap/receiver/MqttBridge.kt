@@ -48,7 +48,7 @@ class MqttBridge(
             isAutomaticReconnect = true
             connectionTimeout = 15
             keepAliveInterval = 60
-            if (!brokerUri.startsWith("tcp://", ignoreCase = true)) {
+            if (brokerUri.startsWith("ssl://", ignoreCase = true)) {
                 socketFactory = SSLContext.getDefault().socketFactory
             }
             setWill(statusTopic, "offline".toByteArray(), 1, true)
