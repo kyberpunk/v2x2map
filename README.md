@@ -64,7 +64,7 @@ The board supports 5.9 GHz IEEE 802.11p; the firmware drives it as a sniffer and
 | **BLE + USB auto-reconnect** | Exponential-backoff reconnect on cable pull or BT drop — no user interaction |
 | **Offline maps** | OSMdroid tile cache up to 600 MB |
 | **PCAP recording** | One tap records to standard `.pcap`; open directly in Wireshark (link type 105 = IEEE 802.11) |
-| **Multi-broker MQTT** | One input field per broker, add/remove with + / 🗑; per-type message filter |
+| **Multi-broker MQTT** | Plain TCP (`mqtt://`) and TLS (`mqtts://`) brokers with per-type message filtering |
 | **i18n** | English default, German for German-locale devices — all UI, errors and notifications |
 
 ---
@@ -146,6 +146,8 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 Or open `V2X2MAP/android/` in Android Studio. Min SDK 24 (Android 7.0).
+
+See the [Android MQTT settings](android/README.md#usage) to configure your broker.
 
 </details>
 

@@ -2,7 +2,7 @@
 
 Reads the frame stream from the ESP32-C5 (same code as on the device),
 shows frames live on an OpenStreetMap map and in the log, and can
-optionally forward them to `mqtts://cits1.opentrafficmap.org`.
+optionally forward them to one or more MQTT brokers.
 
 Wire protocol as in `bridge/its_g5_bridge.py`:
 
@@ -35,7 +35,9 @@ Wire protocol as in `bridge/its_g5_bridge.py`:
 ## Usage
 
 - **Connect** opens the serial port and starts the reader thread.
-- **MQTT switch** connects to `cits1.opentrafficmap.org:8883` (TLS, public-CA validated) and publishes every received frame as raw payload to `its/<NodeID>/packet`. Status topic with last-will / will-retain.
+- **MQTT** publishes raw frames to `its/<NodeID>/packet` and uses a retained last will on `its/<NodeID>/status`.
+  In **Settings**, enter a broker URL and enable the **MQTT** switch. Use `mqtt://broker.example:1883` for plain TCP or `mqtts://broker.example:8883` for TLS.
+  The default is `mqtts://cits1.opentrafficmap.org:8883`.
 - **Map**: every ITS-G5 frame (EtherType 0x8947) whose GeoNetworking source position can be parsed gets a marker.
 - **Log**: newest on top. EtherType colouring: 🟢 ITS-G5, 🔘 other WLAN, 🟠 not parsable.
 
@@ -45,7 +47,7 @@ Wire protocol as in `bridge/its_g5_bridge.py`:
 - `FrameReader.kt` — resync parser (magic + header + payload), equivalent to the Python bridge
 - `ItsG5Decoder.kt` — looks for the LLC/SNAP EtherType, extracts the GeoNetworking source position
 - `UsbSerialController.kt` — wrapper around `usb-serial-for-android` (CDC-ACM)
-- `MqttBridge.kt` — Paho async client with TLS, will-retain
+- `MqttBridge.kt` — Paho async client with plain TCP and TLS support and a retained last will
 - `FrameLogAdapter.kt` — RecyclerView adapter
 - `MainActivity.kt` — single Activity, wires everything together
 
